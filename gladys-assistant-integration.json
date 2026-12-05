@@ -1,0 +1,748 @@
+{
+  "manifest_version": 1,
+  "type": "ai",
+  "name": "Together AI",
+  "description": {
+    "en": "Run the Gladys assistant on open models of Together AI and draw images for the dashboard.",
+    "fr": "L’assistant Gladys sur les modèles ouverts de Together AI, et des images pour le tableau de bord.",
+    "de": "Der Gladys-Assistent auf offenen Modellen von Together AI, dazu Bilder für das Dashboard.",
+    "es": "El asistente de Gladys con los modelos abiertos de Together AI, e imágenes para el panel."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-together-ai:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["assistants"],
+  "keywords": ["together", "glm", "deepseek", "kimi", "qwen", "flux", "llm", "chatbot", "ia", "ki"],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-together-ai/main/cover.jpg",
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
+      "description": {
+        "en": "Together AI serves open models (GLM, DeepSeek, Kimi, Qwen, Nemotron…) on its own servers in North America, billed per token. Create an account at api.together.ai, buy credits ($15 at least for the first purchase: there is no free trial), create an API key (Settings, API keys), paste it below, then select this integration in Settings, Artificial Intelligence. Together then sees every chat message, the history, the state of the devices the assistant reads and the chat images. New organizations have zero data retention: Together keeps no prompt and trains no model on them.",
+        "fr": "Together AI sert des modèles ouverts (GLM, DeepSeek, Kimi, Qwen, Nemotron…) sur ses propres serveurs en Amérique du Nord, facturés au jeton. Créez un compte sur api.together.ai, achetez des crédits (15 $ au moins pour le premier achat : il n’y a pas d’essai gratuit), créez une clé d’API (Settings, API keys), collez-la ci-dessous, puis choisissez cette intégration dans Paramètres, Intelligence artificielle. Together voit alors chaque message du chat, l’historique, l’état des appareils que l’assistant lit et les images du chat. Les nouvelles organisations sont en rétention zéro : Together ne conserve aucune requête et n’entraîne aucun modèle avec.",
+        "de": "Together AI stellt offene Modelle (GLM, DeepSeek, Kimi, Qwen, Nemotron …) auf eigenen Servern in Nordamerika bereit, pro Token abgerechnet. Erstelle ein Konto auf api.together.ai, kaufe Guthaben (mindestens 15 $ beim ersten Kauf: Es gibt keine kostenlose Testphase), erstelle einen API-Schlüssel (Settings, API keys), füge ihn unten ein und wähle dann diese Integration unter Einstellungen, Künstliche Intelligenz. Together sieht dann jede Chat-Nachricht, den Verlauf, den Zustand der Geräte, die der Assistent liest, und die Chat-Bilder. Neue Organisationen haben Zero Data Retention: Together speichert keine Anfragen und trainiert kein Modell damit.",
+        "es": "Together AI ofrece modelos abiertos (GLM, DeepSeek, Kimi, Qwen, Nemotron…) en sus propios servidores de Norteamérica, facturados por token. Cree una cuenta en api.together.ai, compre créditos (15 $ como mínimo en la primera compra: no hay prueba gratuita), cree una clave de API (Settings, API keys), péguela abajo y luego elija esta integración en Ajustes, Inteligencia artificial. Together verá entonces cada mensaje del chat, el historial, el estado de los dispositivos que lee el asistente y las imágenes del chat. Las organizaciones nuevas tienen retención cero: Together no conserva ninguna solicitud ni entrena ningún modelo con ellas."
+      }
+    },
+    {
+      "key": "billing_info",
+      "type": "section",
+      "label": {
+        "en": "Price and limits",
+        "fr": "Prix et limites",
+        "de": "Preis und Limits",
+        "es": "Precio y límites"
+      },
+      "description": {
+        "en": "Prepaid credits that never expire, then a price per token in dollars: $0.15 per million tokens read and $0.50 per million written with GLM-5.3 Flash, a few cents a day for a household. When the balance reaches $0 the API stops (HTTP 402) until you add credits. The widget estimates the cost from the prices of Together; the Together bill stays the reference. There is no fixed quota: Together may slow requests down when demand is high.",
+        "fr": "Des crédits prépayés qui n’expirent pas, puis un prix au jeton en dollars : 0,15 $ par million de jetons lus et 0,50 $ par million écrits avec GLM-5.3 Flash, quelques centimes par jour pour un foyer. Quand le solde atteint 0 $, l’API s’arrête (HTTP 402) jusqu’à l’ajout de crédits. Le widget estime le coût d’après les prix de Together ; la facture Together reste la référence. Pas de quota fixe : Together peut ralentir les requêtes en cas de forte demande.",
+        "de": "Prepaid-Guthaben ohne Ablaufdatum, dann ein Preis pro Token in Dollar: 0,15 $ pro Million gelesener und 0,50 $ pro Million geschriebener Tokens mit GLM-5.3 Flash, ein paar Cent am Tag für einen Haushalt. Erreicht das Guthaben 0 $, stoppt die API (HTTP 402), bis du Guthaben aufladest. Das Widget schätzt die Kosten anhand der Preise von Together; maßgeblich bleibt die Together-Rechnung. Es gibt kein festes Kontingent: Together kann Anfragen bei hoher Nachfrage bremsen.",
+        "es": "Créditos prepago que no caducan y luego un precio por token en dólares: 0,15 $ por millón de tokens leídos y 0,50 $ por millón escritos con GLM-5.3 Flash, unos céntimos al día para un hogar. Cuando el saldo llega a 0 $, la API se detiene (HTTP 402) hasta que añada créditos. El widget estima el coste con los precios de Together; la factura de Together sigue siendo la referencia. No hay cuota fija: Together puede ralentizar las solicitudes cuando la demanda es alta."
+      }
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "API key",
+        "fr": "Clé d’API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      },
+      "description": {
+        "en": "A key of the project (Settings, API keys at api.together.ai). It stays in Gladys and is never shown again nor logged.",
+        "fr": "Une clé du projet (Settings, API keys sur api.together.ai). Elle reste dans Gladys, n’est plus jamais affichée ni journalisée.",
+        "de": "Ein Schlüssel des Projekts (Settings, API keys auf api.together.ai). Er bleibt in Gladys und wird nie wieder angezeigt oder protokolliert.",
+        "es": "Una clave del proyecto (Settings, API keys en api.together.ai). Se queda en Gladys y nunca se vuelve a mostrar ni se registra."
+      }
+    },
+    {
+      "key": "model",
+      "type": "select",
+      "required": true,
+      "default": "zai-org/GLM-5.3-Flash",
+      "label": {
+        "en": "Chat model",
+        "fr": "Modèle du chat",
+        "de": "Chat-Modell",
+        "es": "Modelo del chat"
+      },
+      "description": {
+        "en": "Answers the chat, creates the scenes and writes the weekly digest. GLM-5.3 Flash is the model Together recommends for function calling; to send photos to the assistant, choose Nemotron 3.5 Super VL or Kimi K3.1 Pro (the most capable, and the most expensive).",
+        "fr": "Répond au chat, crée les scènes et rédige le résumé hebdomadaire. GLM-5.3 Flash est le modèle que Together recommande pour l’appel d’outils ; pour envoyer des photos à l’assistant, choisissez Nemotron 3.5 Super VL ou Kimi K3.1 Pro (le plus capable, et le plus cher).",
+        "de": "Beantwortet den Chat, erstellt die Szenen und schreibt den Wochenrückblick. GLM-5.3 Flash ist das Modell, das Together für Function Calling empfiehlt; um dem Assistenten Fotos zu schicken, wähle Nemotron 3.5 Super VL oder Kimi K3.1 Pro (das leistungsfähigste und teuerste).",
+        "es": "Responde al chat, crea las escenas y redacta el resumen semanal. GLM-5.3 Flash es el modelo que Together recomienda para llamadas a funciones; para enviar fotos al asistente, elija Nemotron 3.5 Super VL o Kimi K3.1 Pro (el más capaz y el más caro)."
+      },
+      "options": [
+        {
+          "value": "zai-org/GLM-5.3-Flash",
+          "label": {
+            "en": "GLM-5.3 Flash (recommended)",
+            "fr": "GLM-5.3 Flash (recommandé)",
+            "de": "GLM-5.3 Flash (empfohlen)",
+            "es": "GLM-5.3 Flash (recomendado)"
+          }
+        },
+        {
+          "value": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "label": {
+            "en": "DeepSeek V4.1 Flash",
+            "fr": "DeepSeek V4.1 Flash",
+            "de": "DeepSeek V4.1 Flash",
+            "es": "DeepSeek V4.1 Flash"
+          }
+        },
+        {
+          "value": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+          "label": {
+            "en": "Nemotron 3.5 Super VL (reads images)",
+            "fr": "Nemotron 3.5 Super VL (lit les images)",
+            "de": "Nemotron 3.5 Super VL (liest Bilder)",
+            "es": "Nemotron 3.5 Super VL (lee imágenes)"
+          }
+        },
+        {
+          "value": "MiniMaxAI/MiniMax-M3.1-Flash",
+          "label": {
+            "en": "MiniMax M3.1 Flash",
+            "fr": "MiniMax M3.1 Flash",
+            "de": "MiniMax M3.1 Flash",
+            "es": "MiniMax M3.1 Flash"
+          }
+        },
+        {
+          "value": "zai-org/GLM-5.3",
+          "label": {
+            "en": "GLM-5.3",
+            "fr": "GLM-5.3",
+            "de": "GLM-5.3",
+            "es": "GLM-5.3"
+          }
+        },
+        {
+          "value": "moonshotai/Kimi-K3.1-Pro",
+          "label": {
+            "en": "Kimi K3.1 Pro (reads images)",
+            "fr": "Kimi K3.1 Pro (lit les images)",
+            "de": "Kimi K3.1 Pro (liest Bilder)",
+            "es": "Kimi K3.1 Pro (lee imágenes)"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other model (id below)",
+            "fr": "Autre modèle (identifiant ci-dessous)",
+            "de": "Anderes Modell (ID unten)",
+            "es": "Otro modelo (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fast_model",
+      "type": "select",
+      "required": true,
+      "default": "Qwen/Qwen3.5-9B",
+      "label": {
+        "en": "Router model",
+        "fr": "Modèle du routeur",
+        "de": "Router-Modell",
+        "es": "Modelo del enrutador"
+      },
+      "description": {
+        "en": "Sorts every chat message before the answer, and must reply within 20 seconds: a small fast model is enough. Reasoning is always turned off here.",
+        "fr": "Trie chaque message du chat avant la réponse, et doit répondre en moins de 20 secondes : un petit modèle rapide suffit. La réflexion est toujours désactivée ici.",
+        "de": "Sortiert jede Chat-Nachricht vor der Antwort und muss innerhalb von 20 Sekunden antworten: Ein kleines, schnelles Modell genügt. Das Nachdenken ist hier immer abgeschaltet.",
+        "es": "Clasifica cada mensaje del chat antes de la respuesta y debe contestar en menos de 20 segundos: basta un modelo pequeño y rápido. Aquí el razonamiento siempre está desactivado."
+      },
+      "options": [
+        {
+          "value": "Qwen/Qwen3.5-9B",
+          "label": {
+            "en": "Qwen3.5 9B (recommended)",
+            "fr": "Qwen3.5 9B (recommandé)",
+            "de": "Qwen3.5 9B (empfohlen)",
+            "es": "Qwen3.5 9B (recomendado)"
+          }
+        },
+        {
+          "value": "zai-org/GLM-5.3-Flash",
+          "label": {
+            "en": "GLM-5.3 Flash",
+            "fr": "GLM-5.3 Flash",
+            "de": "GLM-5.3 Flash",
+            "es": "GLM-5.3 Flash"
+          }
+        },
+        {
+          "value": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+          "label": {
+            "en": "Nemotron 3.5 Super VL",
+            "fr": "Nemotron 3.5 Super VL",
+            "de": "Nemotron 3.5 Super VL",
+            "es": "Nemotron 3.5 Super VL"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other model (id below)",
+            "fr": "Autre modèle (identifiant ci-dessous)",
+            "de": "Anderes Modell (ID unten)",
+            "es": "Otro modelo (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "custom_model",
+      "type": "string",
+      "required": false,
+      "placeholder": {
+        "en": "openai/gpt-oss-120b",
+        "fr": "openai/gpt-oss-120b",
+        "de": "openai/gpt-oss-120b",
+        "es": "openai/gpt-oss-120b"
+      },
+      "label": {
+        "en": "Other model id",
+        "fr": "Identifiant de l’autre modèle",
+        "de": "ID des anderen Modells",
+        "es": "Identificador del otro modelo"
+      },
+      "description": {
+        "en": "Only for “Other model”: the exact id of a serverless chat model of Together AI (Models page of the docs), such as a newer model. It must support function calling and must not be a passthrough model (those need streaming).",
+        "fr": "Seulement pour « Autre modèle » : l’identifiant exact d’un modèle de discussion serverless de Together AI (page Models de la documentation), par exemple un modèle plus récent. Il doit savoir appeler des outils et ne pas être un modèle passthrough (ceux-ci exigent le streaming).",
+        "de": "Nur für „Anderes Modell“: die genaue ID eines Serverless-Chat-Modells von Together AI (Seite Models der Dokumentation), etwa ein neueres Modell. Es muss Function Calling beherrschen und darf kein Passthrough-Modell sein (diese verlangen Streaming).",
+        "es": "Solo para «Otro modelo»: el identificador exacto de un modelo de chat serverless de Together AI (página Models de la documentación), por ejemplo un modelo más reciente. Debe admitir llamadas a funciones y no ser un modelo passthrough (estos exigen streaming)."
+      }
+    },
+    {
+      "key": "reasoning",
+      "type": "select",
+      "required": true,
+      "default": "none",
+      "label": {
+        "en": "Reasoning of the chat model",
+        "fr": "Réflexion du modèle du chat",
+        "de": "Nachdenken des Chat-Modells",
+        "es": "Razonamiento del modelo del chat"
+      },
+      "description": {
+        "en": "Most models reason by default at Together: reasoning gives better scenes but slower answers that use more tokens. Off is enough for everyday commands. Hybrid models only know off and on (Low, Medium and High turn it on); GPT-OSS, typed as another model, uses the level.",
+        "fr": "La plupart des modèles réfléchissent par défaut chez Together : la réflexion donne de meilleures scènes mais des réponses plus lentes qui consomment plus de jetons. Désactivée suffit pour les commandes courantes. Les modèles hybrides ne connaissent que désactivée et activée (Faible, Moyenne et Élevée l’activent) ; GPT-OSS, saisi comme autre modèle, utilise le niveau.",
+        "de": "Die meisten Modelle denken bei Together standardmäßig nach: Nachdenken ergibt bessere Szenen, aber langsamere Antworten mit mehr Tokens. Aus genügt für alltägliche Befehle. Hybride Modelle kennen nur aus und an (Niedrig, Mittel und Hoch schalten es ein); GPT-OSS, als anderes Modell eingegeben, nutzt die Stufe.",
+        "es": "La mayoría de los modelos razonan por defecto en Together: el razonamiento da mejores escenas pero respuestas más lentas que consumen más tokens. Desactivado basta para las órdenes cotidianas. Los modelos híbridos solo conocen desactivado y activado (Bajo, Medio y Alto lo activan); GPT-OSS, introducido como otro modelo, usa el nivel."
+      },
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "en": "Off (recommended)",
+            "fr": "Désactivée (recommandé)",
+            "de": "Aus (empfohlen)",
+            "es": "Desactivado (recomendado)"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "en": "Low",
+            "fr": "Faible",
+            "de": "Niedrig",
+            "es": "Bajo"
+          }
+        },
+        {
+          "value": "medium",
+          "label": {
+            "en": "Medium",
+            "fr": "Moyenne",
+            "de": "Mittel",
+            "es": "Medio"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "en": "High",
+            "fr": "Élevée",
+            "de": "Hoch",
+            "es": "Alto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "max_tokens",
+      "type": "number",
+      "required": false,
+      "default": 8192,
+      "min": 1024,
+      "max": 32000,
+      "label": {
+        "en": "Maximum answer length (tokens)",
+        "fr": "Longueur maximale d’une réponse (jetons)",
+        "de": "Maximale Antwortlänge (Tokens)",
+        "es": "Longitud máxima de una respuesta (tokens)"
+      },
+      "description": {
+        "en": "A ceiling for one answer, reasoning included: only the tokens written are billed. Raise it if the logs say an answer hit max_tokens.",
+        "fr": "Un plafond pour une réponse, réflexion comprise : seuls les jetons écrits sont facturés. Augmentez-le si les journaux indiquent qu’une réponse a atteint max_tokens.",
+        "de": "Eine Obergrenze für eine Antwort, Nachdenken inbegriffen: Nur die geschriebenen Tokens werden berechnet. Erhöhe sie, wenn die Protokolle melden, dass eine Antwort max_tokens erreicht hat.",
+        "es": "Un límite para una respuesta, razonamiento incluido: solo se facturan los tokens escritos. Auméntelo si los registros indican que una respuesta alcanzó max_tokens."
+      }
+    },
+    {
+      "key": "images_info",
+      "type": "section",
+      "label": {
+        "en": "Image generation",
+        "fr": "Génération d’images",
+        "de": "Bilderzeugung",
+        "es": "Generación de imágenes"
+      },
+      "description": {
+        "en": "Optional: the “generate an image” scene action and the Generate button of the image widget draw an image for the dashboard. The image models of Together are run by their authors (Black Forest Labs, RunDiffusion), so Together blocks them while your organization keeps zero data retention: to use them, turn on Prompt storage, then Passthrough models, in the privacy settings of the organization. Together then stores your prompts and model answers, chat included.",
+        "fr": "Facultatif : l’action de scène « générer une image » et le bouton Générer du widget d’image dessinent une image pour le tableau de bord. Les modèles d’image de Together sont exécutés par leurs auteurs (Black Forest Labs, RunDiffusion) : Together les bloque tant que votre organisation garde la rétention zéro. Pour les utiliser, activez Prompt storage puis Passthrough models dans les réglages de confidentialité de l’organisation. Together conserve alors vos requêtes et les réponses des modèles, chat compris.",
+        "de": "Optional: Die Szenenaktion „ein Bild erzeugen“ und die Schaltfläche Erzeugen des Bild-Widgets zeichnen ein Bild für das Dashboard. Die Bildmodelle von Together werden von ihren Herstellern betrieben (Black Forest Labs, RunDiffusion), daher sperrt Together sie, solange deine Organisation Zero Data Retention behält: Um sie zu nutzen, aktiviere Prompt storage und dann Passthrough models in den Datenschutzeinstellungen der Organisation. Together speichert dann deine Anfragen und die Antworten der Modelle, auch die des Chats.",
+        "es": "Opcional: la acción de escena «generar una imagen» y el botón Generar del widget de imagen dibujan una imagen para el panel. Los modelos de imagen de Together los ejecutan sus autores (Black Forest Labs, RunDiffusion), por lo que Together los bloquea mientras su organización mantenga la retención cero: para usarlos, active Prompt storage y luego Passthrough models en los ajustes de privacidad de la organización. Together conservará entonces sus solicitudes y las respuestas de los modelos, incluidas las del chat."
+      }
+    },
+    {
+      "key": "image_model",
+      "type": "select",
+      "required": true,
+      "default": "black-forest-labs/FLUX.2-dev",
+      "label": {
+        "en": "Image model",
+        "fr": "Modèle d’image",
+        "de": "Bildmodell",
+        "es": "Modelo de imagen"
+      },
+      "description": {
+        "en": "Estimated price of one image at the sizes used here (768 × 512 at most), billed by its author through Together.",
+        "fr": "Prix estimé d’une image aux formats utilisés ici (768 × 512 au plus), facturé par son auteur via Together.",
+        "de": "Geschätzter Preis eines Bildes in den hier genutzten Formaten (höchstens 768 × 512), über Together vom Hersteller berechnet.",
+        "es": "Precio estimado de una imagen en los formatos usados aquí (768 × 512 como máximo), facturado por su autor a través de Together."
+      },
+      "options": [
+        {
+          "value": "black-forest-labs/FLUX.2-dev",
+          "label": {
+            "en": "FLUX.2 [dev] (recommended, about $0.015)",
+            "fr": "FLUX.2 [dev] (recommandé, environ 0,015 $)",
+            "de": "FLUX.2 [dev] (empfohlen, etwa 0,015 $)",
+            "es": "FLUX.2 [dev] (recomendado, unos 0,015 $)"
+          }
+        },
+        {
+          "value": "black-forest-labs/FLUX.2-pro",
+          "label": {
+            "en": "FLUX.2 [pro] (about $0.03)",
+            "fr": "FLUX.2 [pro] (environ 0,03 $)",
+            "de": "FLUX.2 [pro] (etwa 0,03 $)",
+            "es": "FLUX.2 [pro] (unos 0,03 $)"
+          }
+        },
+        {
+          "value": "black-forest-labs/FLUX.2-flex",
+          "label": {
+            "en": "FLUX.2 [flex] (text in images, about $0.03)",
+            "fr": "FLUX.2 [flex] (texte dans l’image, environ 0,03 $)",
+            "de": "FLUX.2 [flex] (Text im Bild, etwa 0,03 $)",
+            "es": "FLUX.2 [flex] (texto en la imagen, unos 0,03 $)"
+          }
+        },
+        {
+          "value": "Rundiffusion/Juggernaut-Lightning-Flux",
+          "label": {
+            "en": "Juggernaut Lightning (fast, about $0.002)",
+            "fr": "Juggernaut Lightning (rapide, environ 0,002 $)",
+            "de": "Juggernaut Lightning (schnell, etwa 0,002 $)",
+            "es": "Juggernaut Lightning (rápido, unos 0,002 $)"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other image model (id below)",
+            "fr": "Autre modèle d’image (identifiant ci-dessous)",
+            "de": "Anderes Bildmodell (ID unten)",
+            "es": "Otro modelo de imagen (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "custom_image_model",
+      "type": "string",
+      "required": false,
+      "placeholder": {
+        "en": "black-forest-labs/FLUX.2-max",
+        "fr": "black-forest-labs/FLUX.2-max",
+        "de": "black-forest-labs/FLUX.2-max",
+        "es": "black-forest-labs/FLUX.2-max"
+      },
+      "label": {
+        "en": "Other image model id",
+        "fr": "Identifiant de l’autre modèle d’image",
+        "de": "ID des anderen Bildmodells",
+        "es": "Identificador del otro modelo de imagen"
+      },
+      "description": {
+        "en": "Only for “Other image model”: the exact id of an image model of Together that takes a width and a height.",
+        "fr": "Seulement pour « Autre modèle d’image » : l’identifiant exact d’un modèle d’image de Together qui accepte une largeur et une hauteur.",
+        "de": "Nur für „Anderes Bildmodell“: die genaue ID eines Bildmodells von Together, das Breite und Höhe annimmt.",
+        "es": "Solo para «Otro modelo de imagen»: el identificador exacto de un modelo de imagen de Together que admita ancho y alto."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Asks each chosen model for a one-word answer and shows its time.",
+        "fr": "Demande une réponse d’un mot à chaque modèle choisi et affiche son temps.",
+        "de": "Bittet jedes gewählte Modell um eine Antwort aus einem Wort und zeigt seine Zeit an.",
+        "es": "Pide una respuesta de una palabra a cada modelo elegido y muestra su tiempo."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "usage",
+      "icon": "cpu",
+      "label": {
+        "en": "Together AI usage",
+        "fr": "Conso Together AI",
+        "de": "Together-AI-Nutzung",
+        "es": "Consumo Together AI"
+      },
+      "description": {
+        "en": "Requests, tokens, images and estimated cost of the assistant per day and month, last error.",
+        "fr": "Requêtes, jetons, images et coût estimé de l’assistant par jour et par mois, dernière erreur.",
+        "de": "Anfragen, Tokens, Bilder und geschätzte Kosten des Assistenten pro Tag und Monat, letzter Fehler.",
+        "es": "Solicitudes, tokens, imágenes y coste estimado del asistente por día y mes, último error."
+      }
+    },
+    {
+      "key": "image",
+      "icon": "image",
+      "action_timeout_seconds": 110,
+      "label": {
+        "en": "AI image",
+        "fr": "Image IA",
+        "de": "KI-Bild",
+        "es": "Imagen IA"
+      },
+      "description": {
+        "en": "The last image generated by Together AI, and a button to draw a new one.",
+        "fr": "La dernière image générée par Together AI, et un bouton pour en dessiner une nouvelle.",
+        "de": "Das letzte von Together AI erzeugte Bild und eine Schaltfläche für ein neues.",
+        "es": "La última imagen generada por Together AI y un botón para dibujar una nueva."
+      }
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "error",
+      "label": {
+        "en": "Together AI: the assistant fails",
+        "fr": "Together AI : l’assistant est en erreur",
+        "de": "Together AI: Der Assistent hat einen Fehler",
+        "es": "Together AI: el asistente falla"
+      },
+      "description": {
+        "en": "Together AI stopped answering: key refused, balance empty, model refused, rate limit, request too large, API unreachable. Once per failure, not for every message.",
+        "fr": "Together AI ne répond plus : clé refusée, solde épuisé, modèle refusé, limite de requêtes, requête trop grosse, API injoignable. Une fois par panne, pas à chaque message.",
+        "de": "Together AI antwortet nicht mehr: Schlüssel abgelehnt, Guthaben leer, Modell verweigert, Anfragelimit, Anfrage zu groß, API nicht erreichbar. Einmal pro Ausfall, nicht bei jeder Nachricht.",
+        "es": "Together AI dejó de responder: clave rechazada, saldo agotado, modelo rechazado, límite de solicitudes, solicitud demasiado grande, API inaccesible. Una vez por fallo, no en cada mensaje."
+      },
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Only for",
+            "fr": "Seulement pour",
+            "de": "Nur bei",
+            "es": "Solo para"
+          },
+          "description": {
+            "en": "Leave empty for any failure.",
+            "fr": "Laissez vide pour toute panne.",
+            "de": "Leer lassen für jeden Ausfall.",
+            "es": "Déjelo vacío para cualquier fallo."
+          },
+          "options": [
+            {
+              "value": "auth",
+              "label": {
+                "en": "Key refused",
+                "fr": "Clé refusée",
+                "de": "Schlüssel abgelehnt",
+                "es": "Clave rechazada"
+              }
+            },
+            {
+              "value": "billing",
+              "label": {
+                "en": "Balance empty",
+                "fr": "Solde épuisé",
+                "de": "Guthaben leer",
+                "es": "Saldo agotado"
+              }
+            },
+            {
+              "value": "access",
+              "label": {
+                "en": "Model refused",
+                "fr": "Modèle refusé",
+                "de": "Modell verweigert",
+                "es": "Modelo rechazado"
+              }
+            },
+            {
+              "value": "rate_limit",
+              "label": {
+                "en": "Rate limit",
+                "fr": "Limite de requêtes",
+                "de": "Anfragelimit",
+                "es": "Límite de solicitudes"
+              }
+            },
+            {
+              "value": "too_large",
+              "label": {
+                "en": "Request too large",
+                "fr": "Requête trop grosse",
+                "de": "Anfrage zu groß",
+                "es": "Solicitud demasiado grande"
+              }
+            },
+            {
+              "value": "model",
+              "label": {
+                "en": "Model unavailable",
+                "fr": "Modèle indisponible",
+                "de": "Modell nicht verfügbar",
+                "es": "Modelo no disponible"
+              }
+            },
+            {
+              "value": "unreachable",
+              "label": {
+                "en": "API unreachable",
+                "fr": "API injoignable",
+                "de": "API nicht erreichbar",
+                "es": "API inaccesible"
+              }
+            },
+            {
+              "value": "timeout",
+              "label": {
+                "en": "Too slow",
+                "fr": "Trop lent",
+                "de": "Zu langsam",
+                "es": "Demasiado lento"
+              }
+            },
+            {
+              "value": "server",
+              "label": {
+                "en": "Together AI error",
+                "fr": "Erreur de Together AI",
+                "de": "Together-AI-Fehler",
+                "es": "Error de Together AI"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Kind of failure",
+            "fr": "Type de panne",
+            "de": "Art des Ausfalls",
+            "es": "Tipo de fallo"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Error message",
+            "fr": "Message d’erreur",
+            "de": "Fehlermeldung",
+            "es": "Mensaje de error"
+          }
+        },
+        {
+          "key": "use",
+          "type": "string",
+          "label": {
+            "en": "Request (chat, router, digest)",
+            "fr": "Requête (chat, router, digest)",
+            "de": "Anfrage (chat, router, digest)",
+            "es": "Solicitud (chat, router, digest)"
+          }
+        },
+        {
+          "key": "model",
+          "type": "string",
+          "label": {
+            "en": "Model",
+            "fr": "Modèle",
+            "de": "Modell",
+            "es": "Modelo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "recovered",
+      "label": {
+        "en": "Together AI: the assistant answers again",
+        "fr": "Together AI : l’assistant répond de nouveau",
+        "de": "Together AI: Der Assistent antwortet wieder",
+        "es": "Together AI: el asistente vuelve a responder"
+      },
+      "description": {
+        "en": "The first answer after a failure.",
+        "fr": "La première réponse après une panne.",
+        "de": "Die erste Antwort nach einem Ausfall.",
+        "es": "La primera respuesta tras un fallo."
+      },
+      "variables": [
+        {
+          "key": "down_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes of failure",
+            "fr": "Minutes de panne",
+            "de": "Minuten des Ausfalls",
+            "es": "Minutos de fallo"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "generate_image",
+      "timeout_seconds": 110,
+      "label": {
+        "en": "Together AI: generate an image",
+        "fr": "Together AI : générer une image",
+        "de": "Together AI: ein Bild erzeugen",
+        "es": "Together AI: generar una imagen"
+      },
+      "description": {
+        "en": "Draws an image from a description with the image model of the configuration and shows it in the “AI image” widget of the dashboard: a seasonal picture for the hall screen, a birthday card. Needs passthrough models turned on at Together (see the configuration). Billed per image.",
+        "fr": "Dessine une image d’après une description avec le modèle d’image de la configuration et l’affiche dans le widget « Image IA » du tableau de bord : une image de saison pour l’écran de l’entrée, une carte d’anniversaire. Nécessite les modèles passthrough activés chez Together (voir la configuration). Facturé à l’image.",
+        "de": "Zeichnet ein Bild nach einer Beschreibung mit dem Bildmodell der Konfiguration und zeigt es im Widget „KI-Bild“ des Dashboards: ein Bild der Jahreszeit für den Bildschirm im Flur, eine Geburtstagskarte. Erfordert bei Together aktivierte Passthrough-Modelle (siehe Konfiguration). Pro Bild berechnet.",
+        "es": "Dibuja una imagen a partir de una descripción con el modelo de imagen de la configuración y la muestra en el widget «Imagen IA» del panel: una imagen de temporada para la pantalla de la entrada, una tarjeta de cumpleaños. Requiere los modelos passthrough activados en Together (vea la configuración). Se factura por imagen."
+      },
+      "fields": [
+        {
+          "key": "prompt",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Description of the image",
+            "fr": "Description de l’image",
+            "de": "Beschreibung des Bildes",
+            "es": "Descripción de la imagen"
+          },
+          "description": {
+            "en": "In English for the best results. Scene variables are allowed.",
+            "fr": "En anglais pour de meilleurs résultats. Les variables de scène sont acceptées.",
+            "de": "Auf Englisch für die besten Ergebnisse. Szenenvariablen sind erlaubt.",
+            "es": "En inglés para obtener mejores resultados. Se admiten variables de escena."
+          },
+          "placeholder": {
+            "en": "A watercolor of a snowy village at dawn",
+            "fr": "Une aquarelle d’un village enneigé à l’aube",
+            "de": "Ein Aquarell eines verschneiten Dorfes im Morgengrauen",
+            "es": "Una acuarela de un pueblo nevado al amanecer"
+          }
+        },
+        {
+          "key": "size",
+          "type": "select",
+          "required": false,
+          "default": "landscape",
+          "label": {
+            "en": "Format",
+            "fr": "Format",
+            "de": "Format",
+            "es": "Formato"
+          },
+          "options": [
+            {
+              "value": "landscape",
+              "label": {
+                "en": "Landscape (768 × 512)",
+                "fr": "Paysage (768 × 512)",
+                "de": "Querformat (768 × 512)",
+                "es": "Horizontal (768 × 512)"
+              }
+            },
+            {
+              "value": "square",
+              "label": {
+                "en": "Square (640 × 640)",
+                "fr": "Carré (640 × 640)",
+                "de": "Quadratisch (640 × 640)",
+                "es": "Cuadrado (640 × 640)"
+              }
+            },
+            {
+              "value": "portrait",
+              "label": {
+                "en": "Portrait (512 × 768)",
+                "fr": "Portrait (512 × 768)",
+                "de": "Hochformat (512 × 768)",
+                "es": "Vertical (512 × 768)"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "model",
+          "type": "string",
+          "label": {
+            "en": "Image model",
+            "fr": "Modèle d’image",
+            "de": "Bildmodell",
+            "es": "Modelo de imagen"
+          }
+        }
+      ]
+    }
+  ]
+}

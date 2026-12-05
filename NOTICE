@@ -1,0 +1,13 @@
+Gladys Together AI integration
+Copyright 2026 William-De71
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It sends the AI requests of a Gladys Assistant instance (chat messages, the
+history, tool definitions and results, chat images) and the image prompts of
+its scenes to Together AI (https://api.together.ai), with the API key of the
+administrator, and returns the answers and images to Gladys.
+
+Together AI and the Together AI logo are trademarks of Together Computer, Inc.
+Model names belong to their owners. This project is not affiliated with,
+endorsed or sponsored by Together AI.

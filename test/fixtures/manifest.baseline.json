@@ -1,0 +1,161 @@
+{
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "options": []
+    },
+    {
+      "key": "billing_info",
+      "type": "section",
+      "options": []
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "options": []
+    },
+    {
+      "key": "model",
+      "type": "select",
+      "options": [
+        "zai-org/GLM-5.3-Flash",
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+        "MiniMaxAI/MiniMax-M3.1-Flash",
+        "zai-org/GLM-5.3",
+        "moonshotai/Kimi-K3.1-Pro",
+        "custom"
+      ]
+    },
+    {
+      "key": "fast_model",
+      "type": "select",
+      "options": [
+        "Qwen/Qwen3.5-9B",
+        "zai-org/GLM-5.3-Flash",
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+        "custom"
+      ]
+    },
+    {
+      "key": "custom_model",
+      "type": "string",
+      "options": []
+    },
+    {
+      "key": "reasoning",
+      "type": "select",
+      "options": ["none", "low", "medium", "high"]
+    },
+    {
+      "key": "max_tokens",
+      "type": "number",
+      "options": []
+    },
+    {
+      "key": "images_info",
+      "type": "section",
+      "options": []
+    },
+    {
+      "key": "image_model",
+      "type": "select",
+      "options": [
+        "black-forest-labs/FLUX.2-dev",
+        "black-forest-labs/FLUX.2-pro",
+        "black-forest-labs/FLUX.2-flex",
+        "Rundiffusion/Juggernaut-Lightning-Flux",
+        "custom"
+      ]
+    },
+    {
+      "key": "custom_image_model",
+      "type": "string",
+      "options": []
+    }
+  ],
+  "actions": ["test_connection"],
+  "widgets": [
+    {
+      "key": "usage",
+      "settings": []
+    },
+    {
+      "key": "image",
+      "settings": []
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "error",
+      "fields": [
+        {
+          "key": "kind",
+          "options": [
+            "auth",
+            "billing",
+            "access",
+            "rate_limit",
+            "too_large",
+            "model",
+            "unreachable",
+            "timeout",
+            "server"
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "kind",
+          "type": "string"
+        },
+        {
+          "key": "message",
+          "type": "string"
+        },
+        {
+          "key": "use",
+          "type": "string"
+        },
+        {
+          "key": "model",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "key": "recovered",
+      "fields": [],
+      "variables": [
+        {
+          "key": "down_minutes",
+          "type": "number"
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "generate_image",
+      "fields": [
+        {
+          "key": "prompt",
+          "type": "string",
+          "required": true
+        },
+        {
+          "key": "size",
+          "type": "select",
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "key": "model",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}
